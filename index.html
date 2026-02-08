@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Valentine's Proposal 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa5c8 50%, #ff8fab 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Question section */
+        .question-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff1744;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff1744 0%, #ff5252 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(255, 23, 68, 0.5);
+        }
+
+        .yes-btn:active {
+            transform: scale(1.05);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #757575 0%, #9e9e9e 100%);
+            color: white;
+            position: absolute;
+        }
+
+        /* Success section */
+        .success-section {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .success-section.show {
+            display: block;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-section h2 {
+            font-size: 2.5rem;
+            color: #ff1744;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-section img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        /* Rising hearts */
+        .rising-hearts {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            display: none;
+        }
+
+        .rising-hearts.show {
+            display: block;
+        }
+
+        .rising-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: rise linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Graffiti hearts */
+        .graffiti {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.3;
+            z-index: 2;
+            pointer-events: none;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .success-section h2 {
+                font-size: 1.8rem;
+            }
+
+            button {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+            }
+
+            .question-section, .success-section {
+                padding: 30px 20px;
+            }
+
+            .heart {
+                font-size: 1.5rem;
+            }
+
+            .graffiti {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .success-section h2 {
+                font-size: 1.5rem;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .buttons-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Question section -->
+        <div class="question-section" id="questionSection">
+            <h1>NEHA, WILL YOU BE MY VALENTINE?</h1>
+            <div class="buttons-container">
+                <button class="yes-btn" id="yesBtn">YES</button>
+                <button class="no-btn" id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <!-- Success section -->
+         <div class="success-section" id="successSection">
+            <h2 style="align-self: center">💕 YAY!!! 💕</h2>
+             <div>
+     
+                 <h2> Best decision ever 😘</h2>
+                 <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDh5ZDZnYnF5MWJ5cjZoYzg3NnF1M3g5dGVyY3RpZ3FvNnJ3ZHRyYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KYElw07kzDspaBOwf9/giphy.gif" alt="Dancing celebration">
+                 
+                 <div class="tenor-gif-embed" data-postid="11397231996208728070" data-share-method="host" data-aspect-ratio="1.09211" data-width="100%"><a href="https://tenor.com/view/besito-catlove-gif-11397231996208728070">Besito Catlove GIF</a>from <a href="https://tenor.com/search/besito-gifs">Besito GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+                <h3> I Love You 💖</h3>
+             </div>
+         </div>
+    </div>
+
+    <!-- Rising hearts (appear after YES) -->
+    <div class="rising-hearts" id="risingHearts"></div>
+
+    <script>
+        // Create floating background hearts
+        const heartBg = document.getElementById('heartBg');
+        function createBackgroundHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartBg.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create background hearts continuously
+        setInterval(createBackgroundHeart, 400);
+
+        // NO button escape functionality
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successSection = document.getElementById('successSection');
+        const risingHearts = document.getElementById('risingHearts');
+
+        noBtn.addEventListener('mouseenter', () => {
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function moveNoButton() {
+            const containerRect = questionSection.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width - 60;
+            const maxY = 100;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY - 50;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // YES button functionality
+        yesBtn.addEventListener('click', () => {
+            questionSection.style.display = 'none';
+            successSection.classList.add('show');
+            risingHearts.classList.add('show');
+            createGraffiti();
+            startRisingHearts();
+        });
+
+        // Rising hearts function
+        function startRisingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'rising-heart';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                risingHearts.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 200);
+        }
+
+        // Create graffiti hearts
+        function createGraffiti() {
+            const graffitiHearts = ['💖', '💕', '💗', '💓', '💝', '❤️', '💘'];
+            const positions = [
+                { top: '10%', left: '5%' },
+                { top: '20%', right: '8%' },
+                { bottom: '15%', left: '10%' },
+                { bottom: '25%', right: '5%' },
+                { top: '40%', left: '3%' },
+                { top: '60%', right: '7%' },
+                { top: '50%', left: '90%' },
+                { bottom: '40%', left: '85%' }
+            ];
+
+            positions.forEach((pos, index) => {
+                const graffiti = document.createElement('div');
+                graffiti.className = 'graffiti';
+                graffiti.textContent = graffitiHearts[index % graffitiHearts.length];
+                Object.assign(graffiti.style, pos);
+                graffiti.style.animationDelay = (index * 0.2) + 's';
+                document.body.appendChild(graffiti);
+            });
+        }
+
+        // Initialize NO button position
+        moveNoButton();
+    </script>
+</body>
+</html>
